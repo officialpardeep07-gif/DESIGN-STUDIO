@@ -24,7 +24,18 @@ h4{margin:10px 0 4px;font-size:11px;text-transform:uppercase;opacity:.65}
 textarea{width:100%}#props button{padding:3px 6px}
 .g3{display:grid;grid-template-columns:auto 1fr 1.5fr;gap:4px;align-items:center;margin:4px 0}.g3 input,.g3 select{width:100%;min-width:0;padding:3px 4px}
 @media(max-width:700px){#props{width:170px}}
+#sy{display:none;position:fixed;inset:0;background:#0007;z-index:20;align-items:center;justify-content:center}#syb{background:var(--p);border:1px solid var(--b);border-radius:10px;width:min(740px,94vw);max-height:84vh;display:flex;flex-direction:column}.syh{display:flex;gap:8px;align-items:center;padding:8px 10px;border-bottom:1px solid var(--b)}.syh span{flex:1;font-size:11px;opacity:.7}#syg{display:grid;grid-template-columns:repeat(auto-fill,minmax(96px,1fr));gap:8px;padding:10px;overflow:auto}#syg button{height:96px;display:flex;flex-direction:column;align-items:center;justify-content:space-between;padding:6px;font-size:10px}#syg svg{width:100%;height:60px;color:var(--t)}.sw{width:22px;height:22px;padding:0!important;border-radius:50%!important}
+#shd{display:none;position:fixed;inset:0;background:#0007;z-index:20;align-items:center;justify-content:center}#shb{background:var(--p);border:1px solid var(--b);border-radius:10px;width:min(780px,96vw);max-height:90vh;display:flex;flex-direction:column}.shf input[type=number]{width:64px;margin:3px 0}.shf select{margin:3px 0}
 </style></head><body>
+<div id="sy"><div id="syb"><div class="syh"><b>Symbols</b><span>Click karo = sticker me lag jayega. Colour ke liye Fill badlo.</span><button id="syx">&#10005;</button></div><div id="syg"></div></div></div>
+<div id="shd"><div id="shb"><div class="syh"><b>Sticker Sheet</b><span id="shi"></span><button id="shx">&#10005;</button></div><div style="padding:10px;display:flex;gap:12px;flex-wrap:wrap;overflow:auto"><div class="shf" style="flex:1;min-width:210px">
+Sheet <select id="shP"><option value="210,297">A4 Portrait 210&times;297</option><option value="297,210">A4 Landscape 297&times;210</option><option value="297,420">A3 Portrait 297&times;420</option><option value="148,210">A5 148&times;210</option><option value="102,152">4&times;6 inch</option><option value="">Custom</option></select><br>
+W <input type="number" id="shW" value="210"> H <input type="number" id="shH" value="297"> mm<br>
+Gap <input type="number" id="shG" value="4" min="0" step="any"> Margin <input type="number" id="shM" value="5" min="0" step="any"> mm<br>
+Copies <input type="number" id="shN" value="0" min="0"> <small>(0 = pura sheet bhar do)</small><br>
+<label><input type="checkbox" id="shC" checked> Cut marks (corners)</label>
+<div class="r" style="margin-top:10px"><button data-q="pdf">PDF &#11015;</button><button data-q="png">PNG &#11015;</button><button data-q="svg">SVG &#11015;</button><button data-q="pdfv">Print / Vector PDF</button></div></div>
+<div id="shp" style="flex:1;min-width:200px;text-align:center"></div></div></div></div>
 <div id="top">
 <button data-a="new">New</button><button data-a="open">Open</button><button data-a="save">Save</button>
 <button data-a="undo" title="Ctrl+Z">↶</button><button data-a="redo" title="Ctrl+Y">↷</button>
@@ -32,7 +43,7 @@ textarea{width:100%}#props button{padding:3px 6px}
 <button id="gb" data-a="grid">Grid</button><button id="sb" data-a="snp">Snap</button>
 <select id="un" title="Unit"><option value="mm">mm</option><option value="cm">cm</option><option value="in">inch</option><option value="px">px</option></select>W<input type="number" id="pw" step="any" min="1" style="width:72px" title="Page width"> L<input type="number" id="ph" step="any" min="1" style="width:72px" title="Page length (height)"> <select id="ps"><option value="793.7,559.37">A5 Land. 210×148 mm</option><option value="188.98,113.39">Sticker 50×30 mm</option><option value="377.95,188.98">Sticker 100×50 mm</option><option value="377.95,377.95">Sticker 100×100 mm</option><option value="1000,700">1000×700 px</option><option value="794,1123">A4 Portrait</option><option value="1123,794">A4 Landscape</option><option value="1080,1080">Square 1080</option><option value="1080,1920">Story 1080×1920</option><option value="1920,1080">HD 1920×1080</option><option value="1050,600">Visiting Card</option><option value="1500,500">Banner</option></select>
 <label>BG <input type="color" id="bg" value="#ffffff"></label><span class="sp"></span>
-<select id="ol" title="Sticker ki language"><option value="eng">Scan: EN</option><option value="eng+hin">Scan: EN+HI</option><option value="hin">Scan: HI</option></select><label title="Text hata ke baaki logo/graphics image layer me rakho"><input type="checkbox" id="kg" checked>Keep graphics</label><button data-a="scan">📷 Scan Sticker</button><button data-a="fonts">Fonts</button><button data-a="img">Image</button><button data-a="crop" title="Select ki hui image ko crop karo (shortcut: C)">✂ Crop</button><button data-a="svg">SVG ⬇</button><button data-a="png">PNG ⬇</button><button data-a="pdf" title="Seedha PDF file download (300 DPI, exact size)">PDF ⬇</button><button data-a="pdfv" title="Vector PDF: print dialog me Save as PDF chuno">PDF vector</button>
+<select id="ol" title="Sticker ki language"><option value="eng">Scan: EN</option><option value="eng+hin">Scan: EN+HI</option><option value="hin">Scan: HI</option></select><label title="Text hata ke baaki logo/graphics image layer me rakho"><input type="checkbox" id="kg" checked>Keep graphics</label><button data-a="scan">📷 Scan Sticker</button><button data-a="sheet" title="Ek sticker ki kai copies ek sheet pe, cut marks ke saath">&#9638; Sheet</button><button data-a="sym" title="Battery/phone ke standard logo: Recycle, CE, WEEE...">&#9733; Symbols</button><button data-a="fonts">Fonts</button><button data-a="img">Image</button><button data-a="crop" title="Select ki hui image ko crop karo (shortcut: C)">✂ Crop</button><button data-a="svg">SVG ⬇</button><button data-a="png">PNG ⬇</button><button data-a="pdf" title="Seedha PDF file download (300 DPI, exact size)">PDF ⬇</button><button data-a="pdfv" title="Vector PDF: print dialog me Save as PDF chuno">PDF vector</button>
 <input type="file" id="fi" accept="image/*" hidden><input type="file" id="fo" accept=".json" hidden><input type="file" id="fsc" accept="image/*" hidden><input type="file" id="fnt" accept=".ttf,.otf,.woff,.woff2" multiple hidden>
 </div>
 <div id="mn">
@@ -56,7 +67,9 @@ textarea{width:100%}#props button{padding:3px 6px}
 <div class="r" data-for="poly star">Sides/Points<input type="number" min="3" max="30" data-k="n"></div>
 <div data-for="text"><h4>Text</h4><textarea data-k="text" rows="3"></textarea>
 <div class="r"><select data-k="ff"><option>Arial</option><option>Verdana</option><option>Georgia</option><option>Times New Roman</option><option>Courier New</option><option>Impact</option><option>Trebuchet MS</option><option>Comic Sans MS</option><option>Nirmala UI</option></select><input type="number" min="4" data-k="fs"></div>
-<div class="r"><label><input type="checkbox" data-k="fb">Bold</label><label><input type="checkbox" data-k="fi">Italic</label></div></div>
+<div class="r">Colour<input type="color" data-k="fill"><button class="sw" data-sw="#000000" style="background:#000000"></button><button class="sw" data-sw="#ffffff" style="background:#ffffff"></button><button class="sw" data-sw="#dc2626" style="background:#dc2626"></button><button class="sw" data-sw="#16a34a" style="background:#16a34a"></button><button class="sw" data-sw="#2563eb" style="background:#2563eb"></button><button class="sw" data-sw="#eab308" style="background:#eab308"></button><button class="sw" data-sw="#f97316" style="background:#f97316"></button><button class="sw" data-sw="#6b7280" style="background:#6b7280"></button></div>
+<div class="r"><label><input type="checkbox" data-k="fb">Bold</label><label><input type="checkbox" data-k="fi">Italic</label><label><input type="checkbox" data-k="fu">Underline</label></div>
+<div class="r">Align<select data-k="ta"><option value="l">Left</option><option value="c">Center</option><option value="r">Right</option></select>Spacing<input type="number" step="any" data-k="ls" style="width:52px"></div></div>
 <div class="r" style="justify-content:space-between;margin-top:10px"><h4 style="margin:0">Position &amp; size</h4><select id="un2" title="Unit"><option value="mm">mm</option><option value="cm">cm</option><option value="in">inch</option><option value="px">px</option></select></div>
 <div class="g">X<input type="number" data-k="x">Y<input type="number" data-k="y">W<input type="number" data-k="w">L<input type="number" data-k="h">Rot<input type="number" data-k="rot"></div>
 <div data-for="img"><h4>Image</h4><div class="r"><button data-a="crop" title="Shortcut: C">✂ Crop</button><button data-a="uncrop">Reset crop</button></div></div>
@@ -80,7 +93,7 @@ function zoom(f){const a=vb.x+vb.w/2,b=vb.y+vb.h/2;vb.x=a-(a-vb.x)*f;vb.y=b-(b-v
 function pt(e){const r=svg.getBoundingClientRect();return{x:vb.x+(e.clientX-r.left)*vb.w/r.width,y:vb.y+(e.clientY-r.top)*vb.h/r.height}}
 function mk(t,x,y){const o={id:nid++,t,x,y,w:0,h:0,rot:0,fill:'#3b82f6',fill2:'#ec4899',gr:0,nf:0,stroke:'#1e3a8a',ns:0,sw:2,op:1,cr:[0,0,0,0],cs:['r','r','r','r'],sh:0,fx:1,fy:1,n:t=='star'?5:6,text:'Your text',fs:48,ff:'Arial',fb:0,fi:0};
 if(t=='text'){o.ns=1;o.fill='#111827'}if(t=='path')o.nf=1;O.push(o);return o}
-function meas(o){cx2.font=`${o.fi?'italic ':''}${o.fb?'bold ':''}${o.fs}px ${o.ff}`;const L=o.text.split('\n');o.w=Math.max(10,...L.map(l=>cx2.measureText(l).width));o.h=L.length*o.fs*1.2}
+function meas(o){cx2.font=`${o.fi?'italic ':''}${o.fb?'bold ':''}${o.fs}px ${o.ff}`;cx2.letterSpacing=(o.ls||0)+'px';const L=o.text.split('\n');o.w=Math.max(10,...L.map(l=>cx2.measureText(l).width));o.h=L.length*o.fs*1.2}
 const poly=(P,a)=>`<polygon points="${P.map(p=>p.join(',')).join(' ')}" ${a}/>`;
 function rp(P,R,Sy){const n=P.length,K=.5523,u=(A,B)=>{const l=Math.hypot(A[0]-B[0],A[1]-B[1])||1;return[(A[0]-B[0])/l,(A[1]-B[1])/l,l]};let d='';
 for(let i=0;i<n;i++){const V=P[i],p=u(P[(i+n-1)%n],V),q=u(P[(i+1)%n],V),k=Math.min(Math.max(0,R[i%R.length]||0),p[2]/2,q[2]/2),s=Sy[i%Sy.length],
@@ -97,8 +110,10 @@ case'poly':case'star':{const k=o.t=='star'?o.n*2:o.n,P=[];for(let i=0;i<k;i++){c
 case'path':return`<polyline points="${o.pts.map(p=>(x+p[0]*w)+','+(y+p[1]*h)).join(' ')}" ${a}/>`;
 case'img':{const k=o.ck;if(!k||k.every(v=>v<1e-6))return`<image href="${o.src}" x="${x}" y="${y}" width="${w}" height="${h}" preserveAspectRatio="none" ${a}/>`;
 const Wf=w/(1-k[0]-k[2]),Hf=h/(1-k[1]-k[3]);return`<g ${a}><clipPath id="cp${o.id}"><rect x="${x}" y="${y}" width="${w}" height="${h}"/></clipPath><image clip-path="url(#cp${o.id})" href="${o.src}" x="${x-k[0]*Wf}" y="${y-k[1]*Hf}" width="${Wf}" height="${Hf}" preserveAspectRatio="none"/></g>`}
-case'text':return`<text font-family="${o.ff}" font-size="${o.fs}" font-weight="${o.fb?700:400}" font-style="${o.fi?'italic':'normal'}" ${a}>${o.text.split('\n').map((l,i)=>`<tspan x="${x}" y="${y+o.fs*(.95+i*1.2)}">${esc(l)}</tspan>`).join('')}</text>`}}
-function draw(s=1){pgs();gd.innerHTML=O.filter(o=>o.gr).map(o=>`<linearGradient id="g${o.id}"><stop offset="0" stop-color="${o.fill}"/><stop offset="1" stop-color="${o.fill2}"/></linearGradient>`).join('');
+case'raw':return o.raw;
+case'sym':{const s=SYM[o.k];if(!s)return'';return`<g ${a.replace(/ ?(fill|stroke|stroke-width)="[^"]*"/g,'')} color="${o.fill}" fill="currentColor" stroke="none"><g transform="translate(${x} ${y}) scale(${w/s[1]} ${h/s[2]})"><rect width="${s[1]}" height="${s[2]}" fill="transparent"/>${s[3]}</g></g>`}
+case'text':return`<text font-family="${o.ff}" font-size="${o.fs}" font-weight="${o.fb?700:400}" font-style="${o.fi?'italic':'normal'}" letter-spacing="${o.ls||0}" text-anchor="${{c:'middle',r:'end'}[o.ta]||'start'}" text-decoration="${o.fu?'underline':'none'}" ${a}>${o.text.split('\n').map((l,i)=>`<tspan x="${x+({c:o.w/2,r:o.w}[o.ta]||0)}" y="${y+o.fs*(.95+i*1.2)}">${esc(l)}</tspan>`).join('')}</text>`}}
+function draw(s=1){pgs();O.forEach(o=>{if(o.t=='text'){o.ls??=0;o.ta??='l';o.fu??=0}});gd.innerHTML=O.filter(o=>o.gr).map(o=>`<linearGradient id="g${o.id}"><stop offset="0" stop-color="${o.fill}"/><stop offset="1" stop-color="${o.fill2}"/></linearGradient>`).join('');
 pg.innerHTML=`<rect width="${PW}" height="${PH}" fill="${BG}" stroke="#0004"/>`+O.map(el).join('');ov();if(s)sync()}
 function ov(){const z=vb.w/svg.getBoundingClientRect().width;let h='';if(CR){ui.innerHTML=cropUI(z);return}
 if(grid)h+=`<rect width="${PW}" height="${PH}" fill="url(#gp)" pointer-events="none"/>`;
@@ -152,7 +167,7 @@ const mod=f=>{if(!sel.length)return;snap();f();draw()},dl=(n,u)=>{const a=docume
 const svgOut=()=>`<svg xmlns="http://www.w3.org/2000/svg" width="${(PW*25.4/96).toFixed(3)}mm" height="${(PH*25.4/96).toFixed(3)}mm" viewBox="0 0 ${PW} ${PH}"><defs>${gd.innerHTML}${SH}</defs><rect width="${PW}" height="${PH}" fill="${BG}"/>${O.map(el).join('').replace(/ data-i="\d+"/g,'')}</svg>`;
 const A={
 crop(){cropStart()},cropok(){cropEnd(1)},cropx(){cropEnd(0)},cropreset(){if(CR){CR.C={...CR.F};ov()}},uncrop(){cropStart();if(CR){CR.C={...CR.F};cropEnd(1)}},
-scan(){$('#fsc').click()},fonts(){$('#fnt').click()},pdf(){pdfOut()},pdfv(){pdfV()},
+scan(){$('#fsc').click()},sym(){$('#sy').style.display='flex'},sheet(){$('#shd').style.display='flex';shPrev()},fonts(){$('#fnt').click()},pdf(){pdfOut()},pdfv(){pdfV()},
 new(){snap();O=[];sel=[];draw()},open(){$('#fo').click()},img(){$('#fi').click()},
 save(){dl('design.json',URL.createObjectURL(new Blob([JSON.stringify({PW,PH,BG,nid,O})])))},
 undo(){if(!hist.length)return;fut.push(JSON.stringify(O));O=JSON.parse(hist.pop());sel=sel.filter(get);draw()},
@@ -238,7 +253,7 @@ sel=ids;tool='v';tb();zfit();draw();
 toast(items.length?`${items.length} text mile. Fonts: ${[...new Set(items.map(i=>i.nm+(i.bd?' Bold':'')))].join(', ')}`:'Koi text nahi mila (language ya image check karo)');setTimeout(()=>toast(''),7000)
 }catch(e){toast('Error: '+e.message);setTimeout(()=>toast(''),7000)}}
 $('#fsc').onchange=e=>{const f=e.target.files[0];e.target.value='';if(f)scan(f)};
-$('#fnt').onchange=async e=>{let n=0;for(const f of e.target.files){const nm=f.name.replace(/\.[^.]+$/,'');try{const bf=await f.arrayBuffer(),ff=new FontFace(nm,bf.slice(0));FD[nm]=b64(bf);await ff.load();document.fonts.add(ff);if(!FONTS.includes(nm)){FONTS.push(nm);ffs.add(new Option(nm,nm))}n++}catch(x){}}e.target.value='';toast(n+' font load hue, ab Scan me ye bhi match honge');setTimeout(()=>toast(''),4000)};
+$('#fnt').onchange=async e=>{let n=0;for(const f of e.target.files){const nm=f.name.replace(/\.[^.]+$/,'');try{const bf=await f.arrayBuffer(),ff=new FontFace(nm,bf.slice(0));FD[nm]=b64(bf);await ff.load();document.fonts.add(ff);if(!FONTS.includes(nm)){FONTS.push(nm);const op=new Option(nm,nm);op.style.fontFamily=`"${nm}"`;ffs.add(op)}n++}catch(x){}}e.target.value='';toast(n+' font load hue, ab Scan me ye bhi match honge');setTimeout(()=>toast(''),4000)};
 const K={v:'v',h:'h',r:'rect',e:'ell',y:'tri',g:'poly',s:'star',l:'line',b:'free',p:'pen',x:'text'};
 addEventListener('keydown',e=>{if(/INPUT|TEXTAREA|SELECT/.test(e.target.tagName))return;const k=e.key.toLowerCase();
 if(e.code=='Space'){space=1;e.preventDefault();return}
@@ -281,7 +296,7 @@ $('#rc').onclick=()=>{const U=['mm','cm','in','px'];unit(U[(U.indexOf(UN)+1)%4])
 document.querySelectorAll('[data-k=x],[data-k=y],[data-k=w],[data-k=h],[data-k=sw],[data-ci],#ca').forEach(i=>i.step='any');
 const FD={};
 const b64=b=>{let s='';const u=new Uint8Array(b);for(let i=0;i<u.length;i+=8192)s+=String.fromCharCode.apply(null,u.subarray(i,i+8192));return btoa(s)};
-const svgR=()=>{const used=new Set(O.filter(o=>o.t=='text').map(o=>o.ff)),css=Object.keys(FD).filter(n=>used.has(n)).map(n=>`@font-face{font-family:"${n}";src:url(data:font/ttf;base64,${FD[n]})}`).join('');return css?svgOut().replace('<defs>','<defs><style>'+css+'</style>'):svgOut()};
+const svgR=()=>{const used=new Set(O.flatMap(o=>o.t=='raw'?o.ffs:o.t=='text'?[o.ff]:[])),css=Object.keys(FD).filter(n=>used.has(n)).map(n=>`@font-face{font-family:"${n}";src:url(data:font/ttf;base64,${FD[n]})}`).join('');return css?svgOut().replace('<defs>','<defs><style>'+css+'</style>'):svgOut()};
 async function pdfOut(){try{toast('PDF ban rahi hai…');
 let w=Math.round(PW/96*300),h=Math.round(PH/96*300);const q=w*h>6e7?Math.sqrt(6e7/(w*h)):1;w=Math.round(w*q);h=Math.round(h*q);
 const im=new Image();await new Promise((ok,no)=>{im.onload=ok;im.onerror=()=>no(new Error('Render nahi hua'));im.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(svgR())});
@@ -330,6 +345,55 @@ $('#props').addEventListener('focusin',()=>{if(CR)cropEnd(0)});
 addEventListener('keydown',e=>{if(/INPUT|TEXTAREA|SELECT/.test(e.target.tagName))return;const k=e.key.toLowerCase();
 if(CR){if(k=='enter'){cropEnd(1)}else if(k=='escape'){cropEnd(0)}else if(e.code=='Space'||['shift','control','alt','meta'].includes(k))return;e.preventDefault();e.stopImmediatePropagation();return}
 if(k=='c'&&!e.ctrlKey&&!e.metaKey){cropStart()}},true);
+
+const ST='fill="none" stroke="currentColor" stroke-width="7" stroke-linejoin="round"',AR=[0,120,240].map(r=>`<g transform="rotate(${r} 50 58)"><path d="M53.8 20.6L72 52" fill="none" stroke="currentColor" stroke-width="10"/><path d="M62.5 57.5L81.5 46.5L81 67.6Z"/></g>`).join(''),
+TRI=`<path d="M50 8L94 84H6Z" ${ST}/>`,PRO=`<circle cx="50" cy="50" r="42" ${ST}/><path d="M20 80L80 20" ${ST}/>`;
+const SYM={
+rec:['Recycle',100,100,AR],
+liion:['Li-ion recycle',100,110,`<g transform="translate(9 -4) scale(.82)">${AR}</g><text x="50" y="102" text-anchor="middle" font-family="Arial" font-weight="700" font-size="24">Li-ion</text>`],
+weee:['WEEE bin',100,130,`<path d="M26 34H74M42 34V27H58V34" ${ST}/><path d="M30 40L34 88H66L70 40Z"/><circle cx="38" cy="95" r="4.5"/><circle cx="62" cy="95" r="4.5"/><path d="M14 18L86 100M86 18L14 100" fill="none" stroke="currentColor" stroke-width="6"/><rect x="14" y="112" width="72" height="14"/>`],
+ce:['CE mark',100,70,`<path d="M51.4 17A28 28 0 1 0 51.4 53" fill="none" stroke="currentColor" stroke-width="9"/><path d="M96 7H62V63H96V54H71V39.5H90V30.5H71V16H96Z"/>`],
+rohs:['RoHS',140,66,`<path d="M6 38L22 54L50 10" fill="none" stroke="currentColor" stroke-width="8"/><text x="60" y="50" font-family="Arial" font-weight="700" font-size="38">RoHS</text>`],
+fcc:['FCC',140,60,`<text x="70" y="50" text-anchor="middle" font-family="Arial Black,Arial" font-weight="900" font-size="56">FCC</text>`],
+man:['Read manual',100,100,`<path d="M10 24C26 18 40 20 50 28C60 20 74 18 90 24V78C74 72 60 74 50 82C40 74 26 72 10 78Z" ${ST}/><path d="M50 28V82" ${ST}/><circle cx="70" cy="42" r="3.5"/><rect x="67.5" y="49" width="5" height="16"/>`],
+cl2:['Class II',100,100,`<rect x="10" y="10" width="80" height="80" ${ST}/><rect x="32" y="32" width="36" height="36" ${ST}/>`],
+dc:['DC',100,60,`<path d="M8 18H92" ${ST}/><path d="M8 44H92" ${ST} stroke-dasharray="12 8"/>`],
+ac:['AC',100,64,`<path d="M6 32C20 4 34 4 50 32S80 60 94 32" ${ST}/>`],
+pol:['Polarity',100,60,`<path d="M2 30H20" ${ST}/><path d="M54.9 17A17 17 0 1 0 54.9 43" ${ST}/><circle cx="44" cy="30" r="5"/><path d="M70 30H94M82 18V42" ${ST}/>`],
+warn:['Warning',100,90,`${TRI}<rect x="46.5" y="34" width="7" height="26" rx="3"/><circle cx="50" cy="70" r="4.5"/>`],
+hv:['High voltage',100,90,`${TRI}<path d="M54 30L40 54H50L46 72L60 48H50Z"/>`],
+fire:['No fire',100,100,`<path d="M50 22C52 36 66 42 66 58A16 16 0 0 1 34 58C34 50 40 46 42 38C44 42 46 42 46 42C46 34 48 28 50 22Z"/>${PRO}`],
+dry:['Keep dry',100,100,`<path d="M50 20C50 20 30 44 30 58A20 20 0 0 0 70 58C70 44 50 20 50 20Z"/>${PRO}`],
+bat:['Battery',100,80,`<rect x="8" y="22" width="76" height="36" rx="6" ${ST}/><rect x="88" y="33" width="6" height="14" rx="2"/><rect x="16" y="30" width="44" height="20" rx="2"/>`],
+plus:['Plus +',100,100,`<path d="M20 50H80M50 20V80" ${ST}/>`],
+minus:['Minus −',100,100,`<path d="M20 50H80" ${ST}/>`],
+bolt:['Charging',100,100,`<path d="M58 6L22 56H46L40 94L78 42H54Z"/>`],
+indoor:['Indoor use',100,100,`<path d="M8 50L50 12L92 50" ${ST}/><path d="M20 44V88H80V44" ${ST}/>`],
+india:['Made in India',120,100,`<rect x="2" y="2" width="116" height="72" rx="8" fill="#fff" stroke="currentColor" stroke-width="3"/><rect x="6" y="6" width="108" height="21" fill="#FF9933"/><rect x="6" y="49" width="108" height="21" fill="#138808"/><circle cx="60" cy="38" r="9" fill="none" stroke="#000080" stroke-width="2"/><path d="M60 29V47M51 38H69M53.6 31.6L66.4 44.4M66.4 31.6L53.6 44.4" stroke="#000080" stroke-width="1"/><text x="60" y="96" text-anchor="middle" font-family="Arial" font-weight="700" font-size="16">MADE IN INDIA</text>`]};
+$('#syg').innerHTML=Object.entries(SYM).map(([k,s])=>`<button data-s="${k}"><svg viewBox="0 0 ${s[1]} ${s[2]}" fill="currentColor" stroke="none">${s[3]}</svg>${s[0]}</button>`).join('');
+$('#syg').onclick=e=>{const b=e.target.closest('[data-s]');if(!b)return;const s=SYM[b.dataset.s],r=s[1]/s[2];snap();let h=Math.min(PW,PH)*.45,w=h*r;if(w>PW*.8){w=PW*.8;h=w/r}
+const o=mk('sym',(PW-w)/2,(PH-h)/2);o.k=b.dataset.s;o.w=w;o.h=h;o.fill='#000000';o.ns=1;sel=[o.id];$('#sy').style.display='none';draw()};
+$('#syx').onclick=()=>$('#sy').style.display='none';$('#sy').onclick=e=>{if(e.target.id=='sy')e.target.style.display='none'};
+document.querySelectorAll('[data-sw]').forEach(b=>b.onclick=()=>mod(()=>sel.forEach(i=>get(i).fill=b.dataset.sw)));
+['Bahnschrift','Segoe UI Black','Segoe Script','Ink Free','Rockwell','Candara','Consolas','Constantia','Corbel','Gill Sans MT','Haettenschweiler','Mangal','Kokila','Utsaah','Gadugi','Brush Script MT','Stencil','Bauhaus 93'].forEach(n=>{if(![...ffs.options].some(o=>o.value==n))ffs.add(new Option(n,n))});
+[...ffs.options].forEach(o=>o.style.fontFamily=`"${o.value}"`);
+
+const MM=96/25.4,gv=id=>+$('#'+id).value||0;
+function shInfo(){const SW=gv('shW')*MM,SHh=gv('shH')*MM,gp=gv('shG')*MM,mg=gv('shM')*MM;return{SW,SHh,gp,cols:Math.floor((SW-2*mg+gp)/(PW+gp)),rows:Math.floor((SHh-2*mg+gp)/(PH+gp))}}
+function shRaw(){const I=shInfo();if(I.cols<1||I.rows<1)return null;const tot=I.cols*I.rows,n=gv('shN'),N=n>0?Math.min(n,tot):tot,ox=(I.SW-(I.cols*PW+(I.cols-1)*I.gp))/2,oy=(I.SHh-(I.rows*PH+(I.rows-1)*I.gp))/2,o=.3*MM,L=Math.max(0,Math.min(3*MM,I.gp/2-o));let u='',k='';
+for(let i=0;i<N;i++){const x=ox+(i%I.cols)*(PW+I.gp),y=oy+Math.floor(i/I.cols)*(PH+I.gp);u+=`<use href="#stk" x="${x}" y="${y}" width="${PW}" height="${PH}"/>`;
+if($('#shC').checked&&L>0)[[x,y,-1,-1],[x+PW,y,1,-1],[x,y+PH,-1,1],[x+PW,y+PH,1,1]].forEach(([a,b,dx,dy])=>k+=`M${a+dx*o} ${b}h${dx*L}M${a} ${b+dy*o}v${dy*L}`)}
+return{N,tot,cols:I.cols,rows:I.rows,raw:`<defs><symbol id="stk" viewBox="0 0 ${PW} ${PH}"><rect width="${PW}" height="${PH}" fill="${BG}"/>${O.map(el).join('').replace(/ data-i="\d+"/g,'')}</symbol></defs>${u}<path d="${k}" stroke="#000" stroke-width="${.25*MM}" fill="none"/>`}}
+async function shRun(f){const r=shRaw();if(!r){toast('Sticker sheet se bada hai, size check karo');setTimeout(()=>toast(''),3000);return}
+const s={O,PW,PH,BG},I=shInfo(),ffs=[...new Set(O.filter(o=>o.t=='text').map(o=>o.ff))];O=[{t:'raw',raw:r.raw,ffs}];PW=I.SW;PH=I.SHh;BG='#ffffff';
+try{return await f()}finally{O=s.O;PW=s.PW;PH=s.PH;BG=s.BG}}
+async function shPrev(){const r=shRaw(),b=$('#shp'),t=$('#shi');if(!r){b.innerHTML='';t.textContent='Sticker sheet se bada hai';return}
+t.textContent=`Sticker ${+(PW/MM).toFixed(1)}×${+(PH/MM).toFixed(1)} mm → ${r.cols}×${r.rows} = ${r.tot} per sheet, print: ${r.N}`;
+b.innerHTML=await shRun(()=>svgOut());const s=b.firstChild;if(s&&s.style){s.removeAttribute('width');s.removeAttribute('height');s.style.height='300px';s.style.maxWidth='100%';s.style.boxShadow='0 0 0 1px #8885'}}
+document.querySelectorAll('#shd input').forEach(i=>i.oninput=i.onchange=shPrev);
+$('#shP').onchange=e=>{if(!e.target.value)return;const[w,h]=e.target.value.split(',');$('#shW').value=w;$('#shH').value=h;shPrev()};
+$('#shx').onclick=()=>$('#shd').style.display='none';$('#shd').onclick=e=>{if(e.target.id=='shd')e.target.style.display='none'};
+document.querySelectorAll('[data-q]').forEach(b=>b.onclick=()=>shRun({pdf:()=>pdfOut(),png:()=>A.png(),svg:()=>A.svg(),pdfv:()=>pdfV()}[b.dataset.q]));
 unit('mm');
 zfit();draw();tb();
 </script></body></html>
