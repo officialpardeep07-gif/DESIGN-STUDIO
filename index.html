@@ -33,7 +33,7 @@ Sheet <select id="shP"><option value="210,297">A4 Portrait 210&times;297</option
 W <input type="number" id="shW" value="210"> H <input type="number" id="shH" value="297"> mm<br>
 Gap <input type="number" id="shG" value="4" min="0" step="any"> Margin <input type="number" id="shM" value="5" min="0" step="any"> mm<br>
 Copies <input type="number" id="shN" value="0" min="0"> <small>(0 = pura sheet bhar do)</small><br>
-<label><input type="checkbox" id="shC" checked> Cut marks (corners)</label>
+<label><input type="checkbox" id="shC" checked> Cut marks (corners)</label><br><label><input type="checkbox" id="shR" checked> Zyada fit ho to sticker 90&deg; ghuma do</label>
 <div class="r" style="margin-top:10px"><button data-q="pdf">PDF &#11015;</button><button data-q="png">PNG &#11015;</button><button data-q="svg">SVG &#11015;</button><button data-q="pdfv">Print / Vector PDF</button></div></div>
 <div id="shp" style="flex:1;min-width:200px;text-align:center"></div></div></div></div>
 <div id="top">
@@ -379,16 +379,18 @@ document.querySelectorAll('[data-sw]').forEach(b=>b.onclick=()=>mod(()=>sel.forE
 [...ffs.options].forEach(o=>o.style.fontFamily=`"${o.value}"`);
 
 const MM=96/25.4,gv=id=>+$('#'+id).value||0;
-function shInfo(){const SW=gv('shW')*MM,SHh=gv('shH')*MM,gp=gv('shG')*MM,mg=gv('shM')*MM;return{SW,SHh,gp,cols:Math.floor((SW-2*mg+gp)/(PW+gp)),rows:Math.floor((SHh-2*mg+gp)/(PH+gp))}}
-function shRaw(){const I=shInfo();if(I.cols<1||I.rows<1)return null;const tot=I.cols*I.rows,n=gv('shN'),N=n>0?Math.min(n,tot):tot,ox=(I.SW-(I.cols*PW+(I.cols-1)*I.gp))/2,oy=(I.SHh-(I.rows*PH+(I.rows-1)*I.gp))/2,o=.3*MM,L=Math.max(0,Math.min(3*MM,I.gp/2-o));let u='',k='';
-for(let i=0;i<N;i++){const x=ox+(i%I.cols)*(PW+I.gp),y=oy+Math.floor(i/I.cols)*(PH+I.gp);u+=`<use href="#stk" x="${x}" y="${y}" width="${PW}" height="${PH}"/>`;
-if($('#shC').checked&&L>0)[[x,y,-1,-1],[x+PW,y,1,-1],[x,y+PH,-1,1],[x+PW,y+PH,1,1]].forEach(([a,b,dx,dy])=>k+=`M${a+dx*o} ${b}h${dx*L}M${a} ${b+dy*o}v${dy*L}`)}
-return{N,tot,cols:I.cols,rows:I.rows,raw:`<defs><symbol id="stk" viewBox="0 0 ${PW} ${PH}"><rect width="${PW}" height="${PH}" fill="${BG}"/>${O.map(el).join('').replace(/ data-i="\d+"/g,'')}</symbol></defs>${u}<path d="${k}" stroke="#000" stroke-width="${.25*MM}" fill="none"/>`}}
+function shInfo(){const SW=gv('shW')*MM,SHh=gv('shH')*MM,gp=gv('shG')*MM,mg=gv('shM')*MM;return{SW,SHh,gp,mg,cols:Math.floor((SW-2*mg+gp)/(PW+gp)),rows:Math.floor((SHh-2*mg+gp)/(PH+gp))}}
+function shRaw(){const I=shInfo(),ok=(c,r)=>c>0&&r>0?c*r:0;let rot=0,cols=I.cols,rows=I.rows;
+if($('#shR').checked){const c=Math.floor((I.SW-2*I.mg+I.gp)/(PH+I.gp)),r=Math.floor((I.SHh-2*I.mg+I.gp)/(PW+I.gp));if(ok(c,r)>ok(cols,rows)){rot=1;cols=c;rows=r}}
+if(cols<1||rows<1)return null;const cw=rot?PH:PW,ch=rot?PW:PH,tot=cols*rows,n=gv('shN'),N=n>0?Math.min(n,tot):tot,ox=(I.SW-(cols*cw+(cols-1)*I.gp))/2,oy=(I.SHh-(rows*ch+(rows-1)*I.gp))/2,o=.3*MM,L=Math.max(0,Math.min(3*MM,I.gp/2-o));let u='',k='';
+for(let i=0;i<N;i++){const x=ox+(i%cols)*(cw+I.gp),y=oy+Math.floor(i/cols)*(ch+I.gp);u+=rot?`<use href="#stk" transform="translate(${x+cw} ${y}) rotate(90)" width="${PW}" height="${PH}"/>`:`<use href="#stk" x="${x}" y="${y}" width="${PW}" height="${PH}"/>`;
+if($('#shC').checked&&L>0)[[x,y,-1,-1],[x+cw,y,1,-1],[x,y+ch,-1,1],[x+cw,y+ch,1,1]].forEach(([a,b,dx,dy])=>k+=`M${a+dx*o} ${b}h${dx*L}M${a} ${b+dy*o}v${dy*L}`)}
+return{N,tot,cols,rows,rot,raw:`<defs><symbol id="stk" viewBox="0 0 ${PW} ${PH}"><rect width="${PW}" height="${PH}" fill="${BG}"/>${O.map(el).join('').replace(/ data-i="\d+"/g,'')}</symbol></defs>${u}<path d="${k}" stroke="#000" stroke-width="${.25*MM}" fill="none"/>`}}
 async function shRun(f){const r=shRaw();if(!r){toast('Sticker sheet se bada hai, size check karo');setTimeout(()=>toast(''),3000);return}
 const s={O,PW,PH,BG},I=shInfo(),ffs=[...new Set(O.filter(o=>o.t=='text').map(o=>o.ff))];O=[{t:'raw',raw:r.raw,ffs}];PW=I.SW;PH=I.SHh;BG='#ffffff';
 try{return await f()}finally{O=s.O;PW=s.PW;PH=s.PH;BG=s.BG}}
 async function shPrev(){const r=shRaw(),b=$('#shp'),t=$('#shi');if(!r){b.innerHTML='';t.textContent='Sticker sheet se bada hai';return}
-t.textContent=`Sticker ${+(PW/MM).toFixed(1)}×${+(PH/MM).toFixed(1)} mm → ${r.cols}×${r.rows} = ${r.tot} per sheet, print: ${r.N}`;
+t.textContent=`Sticker ${+(PW/MM).toFixed(1)}×${+(PH/MM).toFixed(1)} mm → ${r.cols}×${r.rows} = ${r.tot} per sheet${r.rot?' (90° ghuma ke)':''}, print: ${r.N}`;
 b.innerHTML=await shRun(()=>svgOut());const s=b.firstChild;if(s&&s.style){s.removeAttribute('width');s.removeAttribute('height');s.style.height='300px';s.style.maxWidth='100%';s.style.boxShadow='0 0 0 1px #8885'}}
 document.querySelectorAll('#shd input').forEach(i=>i.oninput=i.onchange=shPrev);
 $('#shP').onchange=e=>{if(!e.target.value)return;const[w,h]=e.target.value.split(',');$('#shW').value=w;$('#shH').value=h;shPrev()};
